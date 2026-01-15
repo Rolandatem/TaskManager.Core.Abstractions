@@ -1,0 +1,788 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>IncStores.TaskManager.Core.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="T:IncStores.TaskManager.Core.Enumerations.DatabaseEnum">
+            <summary>
+            An enum used to identify IncStores databases.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.DatabaseEnum.IncStores">
+            <summary>
+            The main RubberFlooringInc database.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.DatabaseEnum.InternalTools">
+            <summary>
+            The Internal Tools database.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Enumerations.HashingType">
+            <summary>
+            An enum of hash types.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.HashingType.SHA1">
+            <summary>
+            Secure Hash Algorithm 1. 
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.HashingType.SHA256">
+            <summary>
+            SHA-256 has function of Secure Hash Algorithm 2.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.HashingType.HMACSHA1">
+            <summary>
+            Keyed-Hash Message Authentication Code using SHA1.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.HashingType.HMACSHA256">
+            <summary>
+            Keyed-Hash Message Authentication Code using SHA256.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum">
+            <summary>
+            An enum that reflects the time frequency for an IScheduledItem of the TaskScheduler.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.Hourly">
+            <summary>
+            Defines a scheduled request that runs hourly.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.Daily">
+            <summary>
+            Defines a scheduled request that runs daily.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.Weekly">
+            <summary>
+            Defines a scheduled request that runs weekly.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.Monthly">
+            <summary>
+            Defines a scheduled request that runs monthly.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.HourlyRange">
+            <summary>
+            Defines a scheduled request that runs hourly between a start and end time.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskScheduleFrequencyEnum.MinuteInterval">
+            <summary>
+            Defines a scheduled request that runs every X minutes.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum">
+            <summary>
+            An enum that reflects that possible TaskStatusType sql table values.
+            NOTE: If a new value is added to the sql table, this must be manually
+            updated.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum.Queued">
+            <summary>
+            Status indicating that a request has been made but has not yet been picked up by the TaskManager.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum.Working">
+            <summary>
+            Status indicating that a queued request has been picked up by the TaskManager and is being run
+            by a TaskManager RecipeWorker.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum.Completed">
+            <summary>
+            Status indicating that a request has been sucessfully completed by a TaskManager RecipeWorker.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum.Faulted">
+            <summary>
+            Status indicating that a request was picked up an worked on by a TaskManager RecipeWorker, but
+            failed by Exception or by validation.
+            </summary>
+        </member>
+        <member name="F:IncStores.TaskManager.Core.Enumerations.TaskStatusTypeEnum.Canceled">
+            <summary>
+            Status indicating that a request was placed in a queued status, but was eventually canceled before
+            it was picked up to run.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.HeartbeatMediator">
+            <summary>
+            Event mediator class that contains the event and event handler that can be used by both the
+            subscriber and the publisher.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.Events.HeartbeatMediator.HeartbeatRegisterRecipeEvent">
+            <summary>
+            Event raised when the recipe is loaded.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.Events.HeartbeatMediator.HeartbeatRecipeProgressUpdateEvent">
+            <summary>
+            Event raised when the recipe updates it's progress.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.Events.HeartbeatMediator.HeartbeatRecipeProgressCompleteEvent">
+            <summary>
+            Event raised when a recipe has completed it's process.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.Events.HeartbeatMediator.HeartbeatRegisterTaskEvent">
+            <summary>
+            Event raised when the task is loaded.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.Events.HeartbeatMediator.HeartbeatTaskProgressUpdateEvent">
+            <summary>
+            Event raised when the task updates it's progress.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterRecipeAsync(System.Int32,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Method used by publisher to notify that a recipe has been loaded for processing.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.WorkerNumber"/></param>
+            <param name="recipeName"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeName"/></param>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeId"/></param>
+            <param name="isIndeterminate"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.IsIndeterminate"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterRecipeAsync(IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs)">
+            <summary>
+            <see cref="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterRecipeAsync(System.Int32,System.String,System.Int32,System.Boolean)"/>
+            </summary>
+            <param name="e">Pre-filled event args for the event.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressUpdateAsync(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Method used by the publisher to publish a recipe's progress status.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.WorkerNumber"/></param>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.RecipeId"/></param>
+            <param name="progress"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.Progress"/></param>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressUpdateAsync(IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs)">
+            <summary>
+            <see cref="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressUpdateAsync(System.Int32,System.Int32,System.Int32)"/>
+            </summary>
+            <param name="e">Pre-filled event args for the event.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressCompleteAsync(System.Int32)">
+            <summary>
+            Method used by the publisher to notify that the recipe has completed processing.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs.WorkerNumber"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressCompleteAsync(IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs)">
+            <summary>
+            <see cref="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRecipeProgressCompleteAsync(System.Int32)"/>
+            </summary>
+            <param name="e">Pre-filled event args for the event.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterTaskAsync(System.Int32,System.String,System.Guid,System.Boolean)">
+            <summary>
+            Method used by the publisher to notify that a task has been loaded for processing.
+            </summary>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.RecipeId"/></param>
+            <param name="taskName"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskName"/></param>
+            <param name="taskId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskId"/></param>
+            <param name="isIndeterminate"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.IsIndeterminate"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterTaskAsync(IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs)">
+            <summary>
+            <see cref="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseRegisterTaskAsync(System.Int32,System.String,System.Guid,System.Boolean)"/>
+            </summary>
+            <param name="e">Pre-filled event args for the event.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseTaskProgressUpdateAsync(System.Int32,System.Guid,System.Int32)">
+            <summary>
+            Method used by the publisher to publish a task's progress status.
+            </summary>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.RecipeId"/></param>
+            <param name="taskId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.TaskId"/></param>
+            <param name="progress"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.Progress"/></param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseTaskProgressUpdateAsync(IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs)">
+            <summary>
+            <see cref="M:IncStores.TaskManager.Core.Events.HeartbeatMediator.RaiseTaskProgressUpdateAsync(System.Int32,System.Guid,System.Int32)"/>
+            </summary>
+            <param name="e">Pre-filled event args for event.</param>
+            <returns></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs">
+            <summary>
+            Event args used with the HeartbeatProgressCompleteEvent in the HeartbeatMediator.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs.#ctor">
+            <summary>
+            Basic parameterless constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs.#ctor(System.Int32)">
+            <summary>
+            Easy arg set constructor.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs.WorkerNumber"/></param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressCompleteEventArgs.WorkerNumber">
+            <summary>
+            The worker number that is handling this recipe.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs">
+            <summary>
+            Event args used with the HeartbeatRecipeProgressEvent in the HearbeatMediator.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.#ctor">
+            <summary>
+            Basic parameterless constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.#ctor(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Easy arg set constructor.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.WorkerNumber"/></param>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.RecipeId"/></param>
+            <param name="progress"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.Progress"/></param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.WorkerNumber">
+            <summary>
+            The worker number that is handling this recipe.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.RecipeId">
+            <summary>
+            The recipe id is the taskrecipequeue table id that represents this recipe in the database.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRecipeProgressUpdateEventArgs.Progress">
+            <summary>
+            The new progress to set for the update.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs">
+            <summary>
+            Event args used with the HeartbeatRegisterRecipeEvent in the HeartbeatMediator.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.#ctor">
+            <summary>
+            Basic parameterless constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.#ctor(System.Int32,System.String,System.Int32,System.Boolean)">
+            <summary>
+            Easy arg set constructor.
+            </summary>
+            <param name="workerNumber"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.WorkerNumber"/></param>
+            <param name="recipeName"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeName"/></param>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeId"/></param>
+            <param name="isIndeterminate"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.IsIndeterminate"/></param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.WorkerNumber">
+            <summary>
+            The worker number that is handling this recipe.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeName">
+            <summary>
+            The name of the recipe being processed. This is mainly for UI.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.RecipeId">
+            <summary>
+            The recipe id is the taskrecipequeue table id that represents the recipe in the database.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterRecipeEventArgs.IsIndeterminate">
+            <summary>
+            Flag used to notify the UI that the progress isn't a simple 0-100% progress and to show
+            the indeterminate progress bar.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs">
+            <summary>
+            Event args used with the HeartBeatRegisterTaskEvent in the HeartbeatMediator.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.#ctor">
+            <summary>
+            Basic parameterless constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.#ctor(System.Int32,System.String,System.Guid,System.Boolean)">
+            <summary>
+            Easy arg set constructor.
+            </summary>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.RecipeId"/></param>
+            <param name="taskName"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskName"/></param>
+            <param name="taskId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskId"/></param>
+            <param name="isIndeterminate"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.IsIndeterminate"/></param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.RecipeId">
+            <summary>
+            The recipe id that is processing this task.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskName">
+            <summary>
+            The name of the task being processed.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.TaskId">
+            <summary>
+            The auto-generated ID of the task being processed.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatRegisterTaskEventArgs.IsIndeterminate">
+            <summary>
+            Flag used to notify the UI that the progress isn't a simple 0-100% progress and to show
+            the indeterminate progress bar.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs">
+            <summary>
+            Event args used with the HeartbeatTaskProgressUpdateEvent in the HeartbeatMediator.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.#ctor">
+            <summary>
+            Basic parameterless constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.#ctor(System.Int32,System.Guid,System.Int32)">
+            <summary>
+            Easy arg set constructor.
+            </summary>
+            <param name="recipeId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.RecipeId"/></param>
+            <param name="taskId"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.TaskId"/></param>
+            <param name="progress"><see cref="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.Progress"/></param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.RecipeId">
+            <summary>
+            The id of the recipe that is processing this task.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.TaskId">
+            <summary>
+            The id of the task being processed.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Events.Models.HeartbeatTaskProgressUpdateEventArgs.Progress">
+            <summary>
+            The new progress to set for the update.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Exceptions.SchedulerConfigurationException">
+            <summary>
+            Exception thrown by validation when a IScheduledItem is misconfigured.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Exceptions.SchedulerConfigurationException.#ctor">
+            <summary>
+            Creates a new SchedulerConfigurationException Exception.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Exceptions.SchedulerConfigurationException.#ctor(System.String)">
+            <summary>
+            Creates a new ScheduledConfigurationException Exception.
+            </summary>
+            <param name="message">A message describing the exception. Should be human readable for UI display.</param>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Exceptions.SchedulerConfigurationException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new ScheduledConfigurationException Exception.
+            </summary>
+            <param name="message">A message describing the exception. Should be human readble for UI display.</param>
+            <param name="innerException">A caught exception when validation the IScheduledItem to be returned for tracing.</param>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Models.PrimitiveWrapper`1">
+            <summary>
+            Wrapper class for primitive types when a default constructor is needed.
+            I.e. DataGrid add row initiator, etc.
+            </summary>
+            <typeparam name="T">The type to wrap, most sensibly a primitive type.</typeparam>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Models.PrimitiveWrapper`1.#ctor">
+            <summary>
+            Default constructor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Models.PrimitiveWrapper`1.#ctor(`0)">
+            <summary>
+            Constructor that can initialize the Value property and automatically
+            sets the OriginalValue property that can be used for identifying changes.
+            </summary>
+            <param name="value">The original value of the wrapped primitive type.</param>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Models.PrimitiveWrapper`1.Value">
+            <summary>
+            The value of the primitive type stored.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Models.PrimitiveWrapper`1.OriginalValue">
+            <summary>
+            This is meant to contain the original value of the wrapped primitive type
+            stored, however can be changed as needed.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe">
+            <summary>
+            An interface used to define a TaskManager Recipe.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.ID">
+            <summary>
+            The ID of the Recipe, this is the record ID for the TaskRecipeQueueItem
+            request and is used mainly for reporting and monitoring.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.Name">
+            <summary>
+            The human-friendly Name of the Recipe, used mainly for reporting and monitoring.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.WorkerNumber">
+            <summary>
+            The Worker number that is processing the requested recipe. This is needed for progress
+            tracking.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.InputData">
+            <summary>
+            The data as passed in by the NVARCHAR(MAX) value from the TaskRecipeQueue sql table record.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.ProcessAsync">
+            <summary>
+            A Task that defines the main function of the IRecipe. This is the only required Process
+            to define.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.PreProcessAsync">
+            <summary>
+            A Task that defines processes that run before the main process, I.e setting up data,
+            instantiating IRecipeTasks's, etc.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.PostProcessAsync">
+            <summary>
+            A task that defines processes that run after the main process, I.e. notifications, etc.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.Interfaces.IRecipe.RunAsync">
+            <summary>
+            By default this process runs the PreProcessAsync, ProcessAsync, and PostProcessAsync tasks
+            in order and each if the preceeding one was successful and valid based on the returned
+            IResult. This will always be run in the TaskManager application and can be overriden.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Recipes.IRecipeTask">
+            <summary>
+            An interface used to define a TaskManager Task that does not return
+            data back to the IRecipe.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.IRecipeTask.ID">
+            <summary>
+            Generated ID for the Recipe Task, used mainly for reporting and monitoring.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.IRecipeTask.RecipeID">
+            <summary>
+            ID for the Recipe parent, used mainly for reporting and monitoring.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.IRecipeTask.Name">
+            <summary>
+            Generated name used for reporing and monitoring (a concatenation of the
+            parent Recipe ID and this Task's ID. This can be overriden to a custom name.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask.ProcessAsync">
+            <summary>
+            A Task that defines the main function of the IRecipeTask. This is the only
+            required process to define.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask.PreProcessAsync">
+            <summary>
+            A Task that defines processes that run before the main process, i.e setting
+            up data, etc.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask.PostProcessAsync">
+            <summary>
+            A Task that defines processes that run after the main process, I.e.
+            notifications, etc.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask.RunAsync">
+            <summary>
+            By default this process runs the PreProcessAsync, ProcessAsync, and PostProcessAsync
+            tasks in order and eac if the preceeding one was successul and valid based on the 
+            returned IResult.
+            </summary>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult"/></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Recipes.IRecipeTask`1">
+            <summary>
+            An interface used to define a TaskManager Task that accepts input data.
+            </summary>
+            <typeparam name="TIn">The data type of the InputData passed into the IRecipeTask.</typeparam>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Recipes.IRecipeTask`1.InputData">
+            <summary>
+            Gets or Sets the Data used within the IRecipeTask.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Recipes.IRecipeTask`2">
+            <summary>
+            An interface used to define a TaskManager Task that accepts input data, and has output data.
+            </summary>
+            <typeparam name="TIn">The data type of the InputData passed int the IRecipeTask.</typeparam>
+            <typeparam name="TOut">The data type of the returned in the IResult&lt;T>.</typeparam>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask`2.PreProcessDataAsync">
+            <summary>
+            A Task that defines processes that run before the main process, I.e. setting 
+            up data, etc, and returns data.
+            </summary>
+            <typeparam name="TOut">The data type of the resulting value to be available in the IResult.</typeparam>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult`1"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask`2.ProcessDataAsync">
+            <summary>
+            A Task the defines the main function of the IRecipe and returns data.
+            </summary>
+            <typeparam name="TOut">The data type of the resulting value to be available in the IResult.</typeparam>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult`1"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask`2.PostProcessDataAsync">
+            <summary>
+            A Task that defines processes that run after the main process, i.e. notification,
+            etc, and returns data.
+            </summary>
+            <typeparam name="TOut">The data type of the resulting value to be available in the IResult.</typeparam>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult`1"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Recipes.IRecipeTask`2.RunDataAsync">
+            <summary>
+            A overridable method that can be used to selectively decide which processing
+            tasks are to be run with a single call. When used the return type should
+            be the final value to be passed back to the IRecipe via IResult.
+            </summary>
+            <typeparam name="TOut">The data type of the resulting value to be available in the IResult*lt;T>.</typeparam>
+            <returns><see cref="T:IncStores.TaskManager.Core.Results.IResult`1"/></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Results.BaseResult.#ctor">
+            <summary>
+            Default constructor that automatically sets IsSuccessful and
+            IsValid to true.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Results.BaseResult.#ctor(System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Constructor with full control of base properties.
+            </summary>
+            <param name="isSuccessful">Sets whether the process was successful.</param>
+            <param name="isValid">Sets whether the setup was correct.</param>
+            <param name="message">An optional message to include with the resul.</param>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Results.IResult">
+            <summary>
+            An interface used to define the result of a process by separating
+            its processing and optimistic results.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Results.IResult.IsSuccessful">
+            <summary>
+            Identifies if an operation was successful in PROCESSING its logic.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Results.IResult.IsValid">
+            <summary>
+            Identifies if an operation is valid based on its OPTIMISTIC logic.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Results.IResult.Message">
+            <summary>
+            Optional message to return back in the result.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Results.IResult`1">
+            <summary>
+            An interface used to define the result of a process by separating
+            its processing and optimistic rules. This can also contain the
+            resulting data of the process.
+            </summary>
+            <typeparam name="T">The data type of the resulting data.</typeparam>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Results.IResult`1.ResultData">
+            <summary>
+            The data to return in the result.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Tools.Converters.IConversions">
+            <summary>
+            An interface used to contain a toolset of converter functions
+            based on the data type.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Tools.Converters.IConversions.StringConverters">
+            <summary>
+            String conversion toolset.
+            </summary>
+        </member>
+        <member name="P:IncStores.TaskManager.Core.Tools.Converters.IConversions.ListConverters">
+            <summary>
+            List conversion toolset.
+            </summary>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Tools.Converters.IListConverters">
+            <summary>
+            An interface containing List data type conversion tools.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.Converters.IListConverters.ConvertToDataTable``1(System.Collections.Generic.List{``0},System.String)">
+            <summary>
+            Converts a List to a DataTable.
+            </summary>
+            <typeparam name="T">The data type of the list.</typeparam>
+            <param name="list">The list to convert into a DataTable.</param>
+            <param name="tableName">Optional name of the DataTable.TableName, default: null.</param>
+            <returns></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Tools.Converters.IStringConverters">
+            <summary>
+            An iterface containing String data type conversion tools.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.Converters.IStringConverters.ConvertDelimitedStringOfIntValuesToEnumList``1(System.String,System.String)">
+            <summary>
+            Converts a delimited string of enum Int values to a List of enum values.
+            </summary>
+            <typeparam name="T">The enum data type of the list.</typeparam>
+            <param name="compactEnumString">The delimited string of values.</param>
+            <param name="separator">The delimiter of the string, default: ,(comma)</param>
+            <returns>Returns a List of enum values based off the delimited string.</returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.Converters.IStringConverters.ConvertDelimitedStringOfStringValuesToEnumList``1(System.String,System.String)">
+            <summary>
+            Converts a delimited string of enum String values to a List of enum values.
+            </summary>
+            <typeparam name="T">The enum data type of the list.</typeparam>
+            <param name="compactEnumString">The delimited string of values.</param>
+            <param name="separator">The delimiter of the string, default: ,(comma)</param>
+            <returns>Returns a List of enum values based off the delimited string.</returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Tools.IAuditHelper">
+            <summary>
+            An interface that defines how to add information to the internal tools database
+            audit table.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IAuditHelper.AddAuditAsync(System.String,System.String,System.String,System.Nullable{System.DateTime},System.String)">
+            <summary>
+            Adds audit information to the internal tools database audit table.
+            </summary>
+            <param name="message">The message to be recorded.</param>
+            <param name="initiator">The method or tool that requested the action that is being audited.</param>
+            <param name="groupKey">Optional. A string key used to group related information for easier moitoring. I.e.
+            'OrderTracking' could be used to group audited information about order tracking processes.
+            default: null</param>
+            <param name="auditDateTime">Optional. The date to record the process, not set by default in case user
+            is recording based on past information.</param>
+            <param name="additionalAuditData">Optional. Any data that the user wishes to include with the audit.</param>
+            <returns></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.Tools.IHeartBeat">
+            <summary>
+            An interface defining the functions of the TaskManager HeartBeat Monitor.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IHeartBeat.StartRecipeAsync(System.String,System.Int32)">
+            <summary>
+            A Task that starts the recording of a TaskManager Recipe progress.
+            </summary>
+            <param name="name">The name to be displayed for the recipe.</param>
+            <param name="recipeId">The ID of the recipe to start progress for.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IHeartBeat.EndRecipeAsync(System.Int32)">
+            <summary>
+            A Task that ends the recording of a TaskManager Recipe progress.
+            </summary>
+            <param name="recipeId">The ID of the recipe to end progress for</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IHeartBeat.StartTaskAsync(System.String,System.Guid,System.Int32)">
+            <summary>
+            A Task that starts the recording of a TaskManager Recipe Task progress.
+            </summary>
+            <param name="name">The name to be displayed for the recipe task.</param>
+            <param name="taskId">The ID of the recipe task to start progress for.</param>
+            <param name="recipeId">The ID of the recipe that the task belongs to.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IHeartBeat.EndTaskAsync(System.Int32,System.Guid)">
+            <summary>
+            A Task that ends the recording of a TaskManager Recipe Task progress.
+            </summary>
+            <param name="recipeId">The ID of the recipe that the task belongs to.</param>
+            <param name="taskId">The ID of the recipe task to end progress for.</param>
+            <returns></returns>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.Tools.IHeartBeat.UpdateProgressAsync(System.Int32,System.Guid,System.Int32)">
+            <summary>
+            A Task that updates the progress of a TaskManager Recipe Task.
+            </summary>
+            <param name="recipeId">The ID of the recipe that the task belongs to.</param>
+            <param name="taskId">The ID of the recipe task to update the progress for.</param>
+            <param name="newProgress">The new progress percentage value as a while number
+            between 0 and 100.</param>
+            <returns></returns>
+        </member>
+        <member name="T:IncStores.TaskManager.Core.ViewModels.NotifiableClass">
+            <summary>
+            An inheritable class used by WPF for notifiable classes.
+            </summary>
+        </member>
+        <member name="E:IncStores.TaskManager.Core.ViewModels.NotifiableClass.PropertyChanged">
+            <summary>
+            The INotifyPropertChanged event.
+            </summary>
+        </member>
+        <member name="M:IncStores.TaskManager.Core.ViewModels.NotifiableClass.RaisePropertyChanged(System.String)">
+            <summary>
+            The call to raise the PropertyChanged event.
+            </summary>
+            <param name="propertyName"></param>
+        </member>
+    </members>
+</doc>
